@@ -17,7 +17,7 @@ public interface FabricRepository extends JpaRepository<Fabric, Long> {
               and (:domesticOnly = false or f.showDomestic = true)
               and (:exportOnly = false or f.showExport = true)
               and (:material is null or m.code = :material)
-              and (:color is null or lower(f.colors) like lower(concat('%', cast(:color as String), '%')))
+              and (cast(:color as String) is null or lower(f.colors) like lower(concat('%', cast(:color as String), '%')))
             """)
     Page<Fabric> searchPublic(@Param("domesticOnly") boolean domesticOnly, @Param("exportOnly") boolean exportOnly,
             @Param("material") String material, @Param("color") String color, Pageable pageable);
