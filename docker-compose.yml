@@ -1,0 +1,14 @@
+# 로컬 개발용 PostgreSQL
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ikhan
+      POSTGRES_USER: ikhan
+      POSTGRES_PASSWORD: ikhan
+    ports:
+      - "5432:5432"
+    volumes:
+      - ikhan-db:/var/lib/postgresql/data
+volumes:
+  ikhan-db:

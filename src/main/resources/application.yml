@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: ikhan-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ikhan}
+    username: ${DATABASE_USERNAME:ikhan}
+    password: ${DATABASE_PASSWORD:ikhan}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    # 운영에서는 반드시 32자 이상 임의 문자열로 바꿀 것
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me}
+    ttl-minutes: ${JWT_TTL_MINUTES:720}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  storage:
+    public-base-url: ${STORAGE_PUBLIC_BASE_URL:https://media.example.com}
+  cors-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:3001}
+
+springdoc:
+  swagger-ui:
+    path: /docs
+  api-docs:
+    path: /openapi.json
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
